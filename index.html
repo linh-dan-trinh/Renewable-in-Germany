@@ -1,0 +1,385 @@
+<!DOCTYPE HTML>
+<!--
+	Story by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+
+	Note: Only needed for demo purposes. Delete for production sites.
+-->
+<html>
+	<head>
+		<title>Story by HTML5 UP</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<script>
+			const EMAILJS_PUBLIC_KEY = "EIMtGKDnZP7p-nvet";
+			const EMAILJS_SERVICE_ID = "service_j83ovff";
+			const EMAILJS_TEMPLATE_ID = "template_iz1271e";
+			const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
+
+			function sendCopyEmail(nameVal, emailVal, messageVal) {
+				const payload = {
+					service_id: EMAILJS_SERVICE_ID,
+					template_id: EMAILJS_TEMPLATE_ID,
+					user_id: EMAILJS_PUBLIC_KEY,
+					template_params: {
+						from_name: nameVal,
+						from_email: emailVal,
+						message: messageVal,
+						reply_to: emailVal,
+						to_email: emailVal
+					}
+				};
+
+				return fetch(EMAILJS_ENDPOINT, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json'
+					},
+					body: JSON.stringify(payload)
+				});
+			}
+
+			function verifyHuman(form) {
+				if (!form.human.checked) {
+					alert('Please confirm you are human before sending.');
+					return false;
+				}
+
+				const firstNumber = Math.floor(Math.random() * 9) + 1;
+				const secondNumber = Math.floor(Math.random() * 9) + 1;
+				const expectedAnswer = firstNumber + secondNumber;
+				const userAnswer = prompt('Quick check: ' + firstNumber + ' + ' + secondNumber + ' = ?');
+
+				if (userAnswer === null) {
+					alert('Verification cancelled. Please try again.');
+					return false;
+				}
+
+				if (parseInt(userAnswer.trim(), 10) !== expectedAnswer) {
+					alert('Verification failed. Please try again.');
+					form.human.checked = false;
+					return false;
+				}
+
+				return true;
+			}
+
+			function sendMail(event) {
+				event.preventDefault();
+				const form = event.target;
+				if (!verifyHuman(form)) {
+					return;
+				}
+				const formData = new FormData(form);
+				const actionUrl = form.action;
+
+				// Send to Formspree
+				fetch(actionUrl, {
+					method: 'POST',
+					body: formData,
+					headers: {
+						'Accept': 'application/json'
+					}
+				})
+				.then(response => {
+					if (!response.ok) {
+						alert('Failed to send message.');
+						return;
+					}
+
+					alert('Message sent successfully!');
+					const nameVal = form.name.value;
+					const emailVal = form.email.value;
+					const messageVal = form.message.value;
+					const copyChecked = form.copy.checked;
+
+					if (copyChecked) {
+						sendCopyEmail(nameVal, emailVal, messageVal)
+							.then(copyResponse => {
+								if (!copyResponse.ok) {
+									return copyResponse.text().then(text => {
+										throw new Error(text || 'Unable to send copy email.');
+									});
+								}
+								return copyResponse.text();
+							})
+							.then(() => {
+								alert('Copy sent to your email!');
+							})
+							.catch(error => {
+								console.error('EmailJS error:', error);
+								alert('Message sent, but failed to send copy: ' + error.message);
+							})
+							.finally(() => {
+								form.reset();
+							});
+					} else {
+						form.reset();
+					}
+				})
+				.catch(error => {
+					alert('Error: ' + error);
+				});
+			}
+		</script>
+	</head>
+	<body class="is-preload">
+
+
+		<!-- Wrapper -->
+			<div id="wrapper" class="divided">
+
+				<!-- Gallery -->
+					<section class="wrapper style1 align-center">
+
+						<!-- Gallery -->
+							<div class="gallery style2 medium lightbox onscroll-fade-in">
+								<article>
+									<a href="images/gallery/fulls/" class="image">
+										<img src="images/gallery/thumbs/" alt="" />
+									</a>
+									<div class="caption">
+										<ul class="actions fixed">
+											<li><span class="button small">Details</span></li>
+										</ul>
+									</div>
+								</article>
+								<article>
+									<a href="images/gallery/fulls/" class="image">
+										<img src="images/gallery/thumbs/" alt="" />
+									</a>
+									<div class="caption">	
+										<ul class="actions fixed">
+											<li><span class="button small">Details</span></li>
+										</ul>
+									</div>
+								</article>
+								<article>
+									<a href="images/gallery/fulls/" class="image">
+										<img src="images/gallery/thumbs/" alt="" />
+									</a>
+									<div class="caption">
+										<ul class="actions fixed">
+											<li><span class="button small">Details</span></li>
+										</ul>
+									</div>
+								</article>
+								<article>
+									<a href="images/gallery/fulls/" class="image">
+										<img src="images/gallery/thumbs/" alt="" />
+									</a>
+									<div class="caption">
+										<ul class="actions fixed">
+											<li><span class="button small">Details</span></li>
+										</ul>
+									</div>
+								</article>
+					</section>
+</div>
+								
+			<section class="wrapper style2 align-left">
+			<div class="inner">
+						
+						<header>
+						<h1>Average Price of Electricity with the adoption of Renewables Energy from 2015 - 2024</h1>
+						<p>Trinh Linh Dan </p>
+						</header>
+						<p>This project collects simple data of the average price of electricity in Germany from 2015 to 2024 and analyzes its meaning using Power BI, focusing on the impact of renewable energy adoption.
+							The data used in this analysis is collected from publicly available and reputable sources, including European Energy Exchange, Fraunhofer ISE, and European Power Exchange. 
+							Other sources also include financial statements collected from energy companies websites.
+						</p>
+										<span class="image fit"><img src="images/0.png" alt="" /></span>
+						<header>
+										<h2><b>General data in Germany</b></h2>
+										</header>
+										<span class="image fit"><img src="images/1.jpg" alt="" /></span>
+						<p>The first graph presents the evolution of average electricity prices in Germany from 2015 to 2024.</p>
+
+						<p>From 2015 to 2020, electricity prices remained relatively stable, fluctuating between approximately €30 and €45 per MWh. 
+							However, a sharp increase occurred in 2021 due to post pandemic recovery, followed by an extreme spike in 2022, where prices reached approximately €235/MWh
+						This spike was primarily driven by the European energy crisis, which was heavily influenced by the following reasons</p>
+
+							<ul>
+								<li>A surge in natural gas prices</li>
+								<li>Supply disruptions following the Russia – Ukraine conflict</li>
+								<li>Structural dependence on gas for marginal electricity pricing</li>
+							</ul>
+
+						</p>In 2023 and 2024, prices returned to lower levels (around €80 – 95/MWh), but remained significantly more volatile compared to before 2020. </p>
+										
+						
+										<span class="image fit"><img src="images/2a.jpg" alt="" /></span>
+									<p>To explore the relationship between renewable penetration and electricity prices, a scatter plot is constructed comparing Renewable energy share (%) and Average electricity price (€/MWh).
+										The results show that there is no clear linear relationship between the two variables.
+										While renewable energy has increased steadily, electricity prices do not show a corresponding consistent decrease. Instead, prices are influenced by multiple external factors, particularly fuel prices and geopolitical events.</p>
+										<span class="image fit"><img src="images/2b.png" alt="" /></span>
+									<p>	The 2022 data point clearly stands out as an outlier, demonstrating that
+										Electricity price volatility cannot be explained solely by renewable energy penetration.
+										This suggests that the electricity market is shaped by a combination of structural and external forces.</p>
+										  
+
+										<p>The next graph presents the number of negative electricity price hours per year.</p>
+										<span class="image fit"><img src="images/3.jpg" alt="" /></span>
+									<p>Negative pricing occurs when supply exceeds demand, often during periods of high renewable generation and low consumption.
+										The data shows no clear long - term linear trend and significant fluctuations throughout the years. 
+										There is a noticeable increase in recent years as well.
+										This reflects increasing system imbalance as renewable penetration grows, 
+										but also highlights that negative pricing is influenced by multiple factors such as weather conditions, demand patterns, and grid flexibility.</p>
+
+									<p>A second scatter plot compares the number of negative price hours with Average electricity price.</p>
+										<span class="image fit"><img src="images/4.jpg" alt="" /></span>
+									<p>The relationship appears weak and non - linear.
+										While higher negative price hours can contribute to downward pressure on prices, they do not fully determine average annual price levels. 
+										Again, 2022 stands out as an anomaly, where prices were extremely high despite relatively low negative pricing.
+										This leads to an important insight that is negative price events signal increasing volatility and system stress, but they are not the primary driver of overall electricity prices.</p>
+
+									
+									
+									<header>
+										<h2><b>Financial Analysis of some big energy company performance</b></h2>
+									</header>
+									<p>The second part of the analysis examines the financial performance of major energy companies RWE, EnBW, and Encavis.</p>
+									
+									<p>RWE and EnBW are among the largest energy producers in Germany, with significant exposure to electricity generation and market pricing.
+										Encavis, while smaller and not among the largest producers, is included because it represents a pure renewable energy operator, focused on solar and wind, and therefore provides a clearer view of renewable revenue dynamics.
+										The financial data used includes revenue and EBITDA from 2021 to 2024.</p>
+
+									<span class="image fit"><img src="images/5.jpg" alt="" /></span>
+									<p>A line chart comparing revenues across the three companies shows:
+										Both RWE and EnBW experienced a significant increase in revenue in 2022, driven by the spike in electricity prices.
+										Revenues declined in 2023 and 2024 as prices normalized.
+										Encavis shows a smaller but similar pattern, with growth peaking in 2022 and stabilizing afterward.
+										This suggests a strong relationship between market prices and revenue generation, particularly for companies exposed to wholesale electricity markets.</p>
+											
+									<span class="image fit"><img src="images/6.jpg" alt="" /></span>
+									<p>A second chart comparing EBITDA highlights profitability trends.
+										It shows that RWE’s EBITDA increased significantly and remained relatively strong even after 2022.
+										EnBW shows a similar but slightly more volatile pattern.
+										Finally, Encavis maintains a relatively stable EBITDA compared to its size, reflecting its contracted revenue model.</p>	
+									
+									<p><ul><b>Overall, the financial analysis indicates some of the following insights:</b></p>
+										<li>Revenue is highly sensitive to electricity prices.</li>
+										<li>Diversified companies like RWE and EnBW that operate across multiple segments and benefit from diversification would show more resilience.</li>
+										<li>Pure renewable operators like Encavis has smaller revenue but stable EBITDA, showing more stability but lower scale.
+											It's a reflection of long  term contracts and lower exposure to short-term price spikes.</li>
+										<li>Volatility creates both risk and opportunity
+										in the sense that electricity price volatility would increase potential revenue upside, but also introduces uncertainty.</li>
+										<li>Path to stable and growing revenue are investing in diversified energy portfolios, using long - term contracts (PPAs),
+											integrating energy storage solutions
+											and expanding flexibility capabilities (e.g., demand response, grid integration).</li>
+									</ul></p>	
+
+
+
+										<hr />
+									
+									
+									<header>
+										<h2><b>Conclusion</b></h2>
+									</header>
+									<p>This analysis highlights the increasing complexity of electricity markets in the transition toward renewable energy.
+										While renewable energy penetration continues to grow steadily, its impact on electricity prices is not linear. 
+										Instead, prices are shaped by a combination of structural changes and external shocks, resulting in increased volatility.</p>
+									<p>At the company level, this volatility translates into fluctuating financial performance. 
+										Large diversified utilities benefit from scale and portfolio diversity, while pure renewable operators achieve more stable but limited returns.
+										The success of the energy transition depends not only on expanding renewable generation, but also on improving system flexibility, market design, and financial strategies to manage volatility.</p>
+
+
+
+
+							<hr />
+							<!-- Code -->
+									<section>
+										<header>
+											<h4><i>All the data from the analysis can be found in my <b><a href="https://github.com/linh-dan-trinh/Electricity-Price-Forecasting/tree/main" target="_blank">Github repository</a></i></b></h4>
+										</header>
+										<table class="alt">
+													
+													<tbody>
+														<ul class="actions stacked"></ul>
+														<tr>
+															<td><li><a href="https://linh-dan-trinh.github.io/portfolio/" class="button primary">Home page</a></li></td>
+															<td><li><a href="#" class="button primary">Back to top</a></li></td>	
+															<td><li><a href="#" class="button primary">Next article</a></li></td>
+															
+														</ul>
+										<div class="content">
+													</tbody>
+												</table>
+											
+												
+											
+
+						</div>
+					</section>
+
+			<section class="wrapper style2 align-center">
+			<div class="inner">		
+				
+								<!-- Contacts -->
+									<section>
+										<header>
+											<h3>Contacts</h3>
+										</header>
+										<div class="content">
+
+											<ul class="icons">
+												<li><a href="https://github.com/linh-dan-trinh" target= "_blank" class="icon brands style2 fa-github"><span class="label">Github</span></a></li>
+												<li><a href="https://www.linkedin.com/in/linh-dan-trinh/" target= "_blank" class="icon brands style2 fa-linkedin"><span class="label">LinkedIn</span></a></li>
+												<li><a href="https://www.facebook.com/ld.trijnh" target= "_blank" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li>
+											</ul>
+
+										</div>
+									</section>
+
+								<!-- Form -->
+									<section>
+										<header>
+											<h3>Send a message</h3>
+										</header>
+										<div class="content">
+
+											<form method="post" action="https://formspree.io/f/mbdagrba" onsubmit="sendMail(event)" autocomplete="on">
+												<div class="fields">
+													<div class="field half">
+														<label for="name">Name</label>
+														<input type="text" name="name" id="name" value="" autocomplete="name" />
+													</div>
+													<div class="field half">
+														<label for="email">Email</label>
+														<input type="email" name="email" id="email" value="" autocomplete="email" />
+													</div>
+												
+													<div class="field">
+														<label for="message">Message</label>
+														<textarea name="message" id="message" rows="6" autocomplete="on"></textarea>
+													</div>
+													<div class="field half">
+														<input type="checkbox" id="copy" name="copy" />
+														<label for="copy">Email me a copy of this message</label>
+													</div>
+													<div class="field half">
+														<input type="checkbox" id="human" name="human" />
+														<label for="human">I am a human and not a robot</label>
+													</div>
+												</div>
+												<ul class="actions">
+													<li><input type="submit" name="submit" id="submit" value="Send Message" /></li>
+												</ul>
+											</form>
+
+										</div>
+									</section>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>	
